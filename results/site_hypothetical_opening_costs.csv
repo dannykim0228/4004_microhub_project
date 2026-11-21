@@ -1,0 +1,20 @@
+SITE_ID,ADDRESS,USE_TYPES,SCREENING_TIER,Cost_Tier,Illustrative_Capex_reuse_friendly_USD,Illustrative_Capex_displacement_risk_USD
+H013,271 MARGINAL STREET,COMBINED MAINTENANCE/STORAGE FACILITY | NO USE,B - parking/storage/maintenance (investigate),B,25000,75000
+H015,222 SOUTH STREET,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),B,25000,75000
+H016,76 PIKE SLIP,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),B,25000,75000
+H017,171 CHERRY STREET,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),B,25000,75000
+H018,134 MADISON STREET,INDOOR PARKING GARAGE,B - parking/storage/maintenance (investigate),B,25000,75000
+H019,80 HENRY STREET,INDOOR PARKING GARAGE,B - parking/storage/maintenance (investigate),B,25000,75000
+H020,134 MADISON STREET,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),B,25000,75000
+H021,321 DELANCEY STREET,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),B,25000,75000
+H022,295 DELANCEY STREET,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),A,50000,25000
+H023,426-28 GRAND STREET,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),A,50000,25000
+H024,390 GRAND STREET,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),A,50000,25000
+H025,116-20 DELANCEY STREET,NO USE,C - unspecified no-use (lower information),C,75000,50000
+H026,121 STANTON STREET,NO USE,C - unspecified no-use (lower information),C,75000,50000
+H029,113 EAST 4 STREET,OUTDOOR PARKING - AGENCY VEHICLES,B - parking/storage/maintenance (investigate),B,25000,75000
+H030,356 BROOME STREET,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),A,50000,25000
+H031,207 ELIZABETH STREET,NO USE,C - unspecified no-use (lower information),C,75000,50000
+H032,124 EAST 14 STREET,NO USE,C - unspecified no-use (lower information),C,75000,50000
+H049,430-514 FIRST AVENUE,NO USE,C - unspecified no-use (lower information),C,75000,50000
+H061,2450 F D R DRIVE,NO USE,C - unspecified no-use (lower information),C,75000,50000

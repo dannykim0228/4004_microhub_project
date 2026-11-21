@@ -1,0 +1,20 @@
+SITE_ID,ADDRESS,BBL,USE_TYPES,SCREENING_TIER,AGENCIES,SITE_ELIGIBILITY,NEAREST_TRUCK_ROUTE_M,Nearest_Study_Tract_m,Tracts_within_1500m
+H013,271 MARGINAL STREET,1002410013,COMBINED MAINTENANCE/STORAGE FACILITY | NO USE,B - parking/storage/maintenance (investigate),DSBS | SANIT,Unverified potential site - NOT confirmed suitable,422.000000,713.980000,8
+H015,222 SOUTH STREET,1002490001,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),SANIT,Unverified potential site - NOT confirmed suitable,35.000000,1079.410000,4
+H016,76 PIKE SLIP,1002490056,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),SANIT,Unverified potential site - NOT confirmed suitable,2.000000,980.350000,5
+H017,171 CHERRY STREET,1002490999,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),SANIT,Unverified potential site - NOT confirmed suitable,64.600000,1082.960000,4
+H018,134 MADISON STREET,1002740028,INDOOR PARKING GARAGE,B - parking/storage/maintenance (investigate),DEP,Unverified potential site - NOT confirmed suitable,17.000000,832.510000,7
+H019,80 HENRY STREET,1002750003,INDOOR PARKING GARAGE,B - parking/storage/maintenance (investigate),SANIT,Unverified potential site - NOT confirmed suitable,2.200000,830.990000,7
+H020,134 MADISON STREET,1002750028,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),DEP,Unverified potential site - NOT confirmed suitable,39.000000,773.580000,8
+H021,321 DELANCEY STREET,1003220008,COMBINED MAINTENANCE/STORAGE FACILITY,B - parking/storage/maintenance (investigate),DOT,Unverified potential site - NOT confirmed suitable,1.900000,148.220000,14
+H022,295 DELANCEY STREET,1003230101,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),DCAS,Unverified potential site - NOT confirmed suitable,276.500000,133.080000,15
+H023,426-28 GRAND STREET,1003410050,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),HPD,Unverified potential site - NOT confirmed suitable,171.000000,202.350000,16
+H024,390 GRAND STREET,1003460039,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),HPD,Unverified potential site - NOT confirmed suitable,157.400000,145.080000,17
+H025,116-20 DELANCEY STREET,1003530044,NO USE,C - unspecified no-use (lower information),DSBS | EDC,Unverified potential site - NOT confirmed suitable,70.900000,268.060000,21
+H026,121 STANTON STREET,1003540012,NO USE,C - unspecified no-use (lower information),DSBS | EDC,Unverified potential site - NOT confirmed suitable,209.200000,41.230000,23
+H029,113 EAST 4 STREET,1004460020,OUTDOOR PARKING - AGENCY VEHICLES,B - parking/storage/maintenance (investigate),NYPD,Unverified potential site - NOT confirmed suitable,92.800000,215.780000,19
+H030,356 BROOME STREET,1004790050,NO USE-VACANT LAND,A - vacant/unused land or structure (investigate),DCAS,Unverified potential site - NOT confirmed suitable,61.200000,513.380000,10
+H031,207 ELIZABETH STREET,1004930030,NO USE,C - unspecified no-use (lower information),HPD,Unverified potential site - NOT confirmed suitable,110.900000,315.140000,13
+H032,124 EAST 14 STREET,1005590016,NO USE,C - unspecified no-use (lower information),DCAS,Unverified potential site - NOT confirmed suitable,31.200000,365.500000,9
+H049,430-514 FIRST AVENUE,1009620100,NO USE,C - unspecified no-use (lower information),DCAS,Unverified potential site - NOT confirmed suitable,135.900000,1452.960000,1
+H061,2450 F D R DRIVE,1009910059,NO USE,C - unspecified no-use (lower information),DSBS,Unverified potential site - NOT confirmed suitable,416.800000,1359.090000,3

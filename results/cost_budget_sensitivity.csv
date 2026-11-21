@@ -1,0 +1,11 @@
+Assumption_Scenario,Budget_USD_hypothetical,Feasible,Selected_Sites,Min_Mean_Distance_m,Opening_Cost_USD_hypothetical
+displacement_risk,50000,0,,,
+displacement_risk,75000,1,H022+H026,781.747241,75000.000000
+displacement_risk,100000,1,H022+H029,698.123815,100000.000000
+displacement_risk,125000,1,H022+H029,698.123815,100000.000000
+displacement_risk,150000,1,H021+H029,692.954982,150000.000000
+reuse_friendly,50000,1,H021+H029,692.954982,50000.000000
+reuse_friendly,75000,1,H021+H029,692.954982,50000.000000
+reuse_friendly,100000,1,H021+H029,692.954982,50000.000000
+reuse_friendly,125000,1,H021+H029,692.954982,50000.000000
+reuse_friendly,150000,1,H021+H029,692.954982,50000.000000

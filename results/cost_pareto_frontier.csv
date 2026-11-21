@@ -1,0 +1,5 @@
+Assumption_Scenario,Site_Pair,Site_1,Site_2,Opening_Cost_USD_hypothetical,Cost_Tier_1,Cost_Tier_2,Weighted_Mean_Distance_m,Maximum_Distance_m
+displacement_risk,H022+H026,H022,H026,75000,A,C,781.747241,1415.220000
+displacement_risk,H022+H029,H022,H029,100000,A,B,698.123815,1218.360000
+displacement_risk,H021+H029,H021,H029,150000,B,B,692.954982,1309.280000
+reuse_friendly,H021+H029,H021,H029,50000,B,B,692.954982,1309.280000

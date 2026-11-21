@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "tracts": 24,
+    "candidate_sites": 19,
+    "total_population": 120585,
+    "site_ids": [
+      "H021",
+      "H029"
+    ],
+    "objective_person_m": 83559976.55999997,
+    "mean_distance_m": 692.9549824605048,
+    "max_assigned_distance_m": 1309.28,
+    "feasible_hub_pairs": 12,
+    "all_hub_pairs": 171,
+    "assignment_arcs": 204
+  },
+  "independent_milp_check": {
+    "solver": "SciPy/HiGHS",
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "objective_person_m": 83559976.56,
+    "sites": [
+      "H021",
+      "H029"
+    ]
+  },
+  "monte_carlo": {
+    "simulations_per_cv": 500,
+    "seed": 4004,
+    "cv_levels": [
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  "costs": {
+    "status": "ILLUSTRATIVE HYPOTHETICAL COSTS, NOT MARKET ESTIMATES",
+    "dollars_by_site_screening_tier": {
+      "reuse_friendly": {
+        "A": 50000,
+        "B": 25000,
+        "C": 75000
+      },
+      "displacement_risk": {
+        "A": 25000,
+        "B": 75000,
+        "C": 50000
+      }
+    }
+  },
+  "source_reproduction_limit": "Original 17,298\u2192202 COLP filtering cannot be reproduced from supplied 202-site snapshots alone."
+}

@@ -1,0 +1,4 @@
+Scenario,Optimal_Sites,Optimal_Mean_m,Fixed_Baseline_Mean_m,Fixed_Baseline_Regret_pct
+baseline,H021+H029,692.954982,692.954982,0.000000
+LES_plus_50pct,H021+H029,689.585088,689.585088,0.000000
+EV_plus_50pct,H022+H029,687.416945,696.084623,1.260906

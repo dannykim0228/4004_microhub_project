@@ -1,0 +1,79 @@
+=== BASELINE === {
+  "tracts": 24,
+  "candidate_sites": 19,
+  "total_population": 120585,
+  "site_ids": [
+    "H021",
+    "H029"
+  ],
+  "objective_person_m": 83559976.55999997,
+  "mean_distance_m": 692.9549824605048,
+  "max_assigned_distance_m": 1309.28,
+  "feasible_hub_pairs": 12,
+  "all_hub_pairs": 171,
+  "assignment_arcs": 204
+}
+
+=== hubs ===
+  Hubs_p  Eligible_Sites  Combinations_Checked  Feasible_Combinations  Feasible  Mean_Distance_m  Max_Assignment_Distance_m           Selected_Sites  Improvement_vs_previous_m
+      1              19                    19                      0         0              NaN                        NaN                                                 NaN
+      2              19                   171                     12         1       692.954982                    1309.28                H021+H029                        NaN
+      3              19                   969                    187         1       579.584665                    1028.25           H022+H025+H029                 113.370318
+      4              19                  3876                   1288         1       542.429679                    1026.24      H021+H022+H025+H029                  37.154985
+      5              19                 11628                   5479         1       515.952908                    1026.24 H021+H022+H025+H029+H032                  26.476771
+
+=== radius ===
+  Radius_m  Eligible_Sites  Site_Pairs_Checked  Feasible_Pairs  Mean_Distance_m  Max_Assignment_Distance_m Selected_Sites
+     1000              15                 105               0              NaN                        NaN               
+     1200              17                 136               0              NaN                        NaN               
+     1250              17                 136               1       698.123815                    1218.36      H022+H029
+     1300              17                 136               1       698.123815                    1218.36      H022+H029
+     1400              18                 153               4       692.954982                    1309.28      H021+H029
+     1500              19                 171              12       692.954982                    1309.28      H021+H029
+     1750              22                 231              35       692.954982                    1309.28      H021+H029
+     2000              27                 351              81       692.954982                    1309.28      H021+H029
+     2500              33                 528             259       692.954982                    1309.28      H021+H029
+
+=== truck ===
+  Truck_Threshold_m  Eligible_Sites  Feasible_Pairs  Mean_Distance_m Selected_Sites
+                50               7               0              NaN               
+               100              11               2       692.954982      H021+H029
+               250              16               7       692.954982      H021+H029
+               500              19              12       692.954982      H021+H029
+               750              25              24       657.591507      H027+H029
+              1000              26              28       657.591507      H027+H029
+
+=== cost frontier ===
+ Assumption_Scenario Site_Pair Site_1 Site_2  Opening_Cost_USD_hypothetical Cost_Tier_1 Cost_Tier_2  Weighted_Mean_Distance_m  Maximum_Distance_m
+  displacement_risk H022+H026   H022   H026                          75000           A           C                781.747241             1415.22
+  displacement_risk H022+H029   H022   H029                         100000           A           B                698.123815             1218.36
+  displacement_risk H021+H029   H021   H029                         150000           B           B                692.954982             1309.28
+     reuse_friendly H021+H029   H021   H029                          50000           B           B                692.954982             1309.28
+
+=== cost budget ===
+ Assumption_Scenario  Budget_USD_hypothetical  Feasible Selected_Sites  Min_Mean_Distance_m  Opening_Cost_USD_hypothetical
+  displacement_risk                    50000         0                                 NaN                            NaN
+  displacement_risk                    75000         1      H022+H026           781.747241                        75000.0
+  displacement_risk                   100000         1      H022+H029           698.123815                       100000.0
+  displacement_risk                   125000         1      H022+H029           698.123815                       100000.0
+  displacement_risk                   150000         1      H021+H029           692.954982                       150000.0
+     reuse_friendly                    50000         1      H021+H029           692.954982                        50000.0
+     reuse_friendly                    75000         1      H021+H029           692.954982                        50000.0
+     reuse_friendly                   100000         1      H021+H029           692.954982                        50000.0
+     reuse_friendly                   125000         1      H021+H029           692.954982                        50000.0
+     reuse_friendly                   150000         1      H021+H029           692.954982                        50000.0
+
+=== MC summary ===
+  CV  Simulations  Baseline_Pair_Selection_pct  Mean_Regret_pct  P95_Regret_pct  Max_Regret_pct  Mean_Baseline_Distance_m  Mean_Oracle_Distance_m  Unique_Optimal_Pairs
+0.1          500                         89.8         0.020331        0.191046        0.684131                692.812246              692.671211                     3
+0.2          500                         68.8         0.224990        1.245810        4.201003                693.255040              691.702588                     4
+0.3          500                         56.2         0.658279        2.938506       10.127882                693.884371              689.377818                     5
+
+=== shock ===
+       Scenario Optimal_Sites  Optimal_Mean_m  Fixed_Baseline_Mean_m  Fixed_Baseline_Regret_pct
+      baseline     H021+H029      692.954982             692.954982                   0.000000
+LES_plus_50pct     H021+H029      689.585088             689.585088                   0.000000
+ EV_plus_50pct     H022+H029      687.416945             696.084623                   1.260906
+
+SciPy independent validation: {'solver': 'SciPy/HiGHS', 'status': 'Optimization terminated successfully. (HiGHS Status 7: Optimal)', 'objective_person_m': 83559976.56, 'sites': ['H021', 'H029']}
+All computations finished successfully.

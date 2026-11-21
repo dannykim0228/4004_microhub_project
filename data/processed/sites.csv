@@ -1,0 +1,20 @@
+SITE_ID,ADDRESS,LATITUDE,LONGITUDE,SCREENING_TIER,USE_TYPES,NEAREST_TRUCK_ROUTE_M,SITE_ELIGIBILITY,BBL
+H013,271 MARGINAL STREET,40.709581,-73.986351,B - parking/storage/maintenance (investigate),COMBINED MAINTENANCE/STORAGE FACILITY | NO USE,422.0,Unverified potential site - NOT confirmed suitable,1002410013
+H015,222 SOUTH STREET,40.709957,-73.992974,B - parking/storage/maintenance (investigate),COMBINED MAINTENANCE/STORAGE FACILITY,35.0,Unverified potential site - NOT confirmed suitable,1002490001
+H016,76 PIKE SLIP,40.710547,-73.992577,B - parking/storage/maintenance (investigate),COMBINED MAINTENANCE/STORAGE FACILITY,2.0,Unverified potential site - NOT confirmed suitable,1002490056
+H017,171 CHERRY STREET,40.71018,-73.993309,B - parking/storage/maintenance (investigate),COMBINED MAINTENANCE/STORAGE FACILITY,64.6,Unverified potential site - NOT confirmed suitable,1002490999
+H018,134 MADISON STREET,40.712246,-73.99306,B - parking/storage/maintenance (investigate),INDOOR PARKING GARAGE,17.0,Unverified potential site - NOT confirmed suitable,1002740028
+H019,80 HENRY STREET,40.712743,-73.993695,B - parking/storage/maintenance (investigate),INDOOR PARKING GARAGE,2.2,Unverified potential site - NOT confirmed suitable,1002750003
+H020,134 MADISON STREET,40.712779,-73.993063,B - parking/storage/maintenance (investigate),COMBINED MAINTENANCE/STORAGE FACILITY,39.0,Unverified potential site - NOT confirmed suitable,1002750028
+H021,321 DELANCEY STREET,40.715384,-73.977765,B - parking/storage/maintenance (investigate),COMBINED MAINTENANCE/STORAGE FACILITY,1.9,Unverified potential site - NOT confirmed suitable,1003220008
+H022,295 DELANCEY STREET,40.717426,-73.975578,A - vacant/unused land or structure (investigate),NO USE-VACANT LAND,276.5,Unverified potential site - NOT confirmed suitable,1003230101
+H023,426-28 GRAND STREET,40.71588,-73.985589,A - vacant/unused land or structure (investigate),NO USE-VACANT LAND,171.0,Unverified potential site - NOT confirmed suitable,1003410050
+H024,390 GRAND STREET,40.716528,-73.987118,A - vacant/unused land or structure (investigate),NO USE-VACANT LAND,157.4,Unverified potential site - NOT confirmed suitable,1003460039
+H025,116-20 DELANCEY STREET,40.719138,-73.987637,C - unspecified no-use (lower information),NO USE,70.9,Unverified potential site - NOT confirmed suitable,1003530044
+H026,121 STANTON STREET,40.720604,-73.986879,C - unspecified no-use (lower information),NO USE,209.2,Unverified potential site - NOT confirmed suitable,1003540012
+H029,113 EAST 4 STREET,40.725887,-73.987787,B - parking/storage/maintenance (investigate),OUTDOOR PARKING - AGENCY VEHICLES,92.8,Unverified potential site - NOT confirmed suitable,1004460020
+H030,356 BROOME STREET,40.720151,-73.995343,A - vacant/unused land or structure (investigate),NO USE-VACANT LAND,61.2,Unverified potential site - NOT confirmed suitable,1004790050
+H031,207 ELIZABETH STREET,40.722191,-73.994758,C - unspecified no-use (lower information),NO USE,110.9,Unverified potential site - NOT confirmed suitable,1004930030
+H032,124 EAST 14 STREET,40.733647,-73.988785,C - unspecified no-use (lower information),NO USE,31.2,Unverified potential site - NOT confirmed suitable,1005590016
+H049,430-514 FIRST AVENUE,40.738747,-73.975343,C - unspecified no-use (lower information),NO USE,135.9,Unverified potential site - NOT confirmed suitable,1009620100
+H061,2450 F D R DRIVE,40.736342,-73.973294,C - unspecified no-use (lower information),NO USE,416.8,Unverified potential site - NOT confirmed suitable,1009910059
