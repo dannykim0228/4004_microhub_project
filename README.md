@@ -1,13 +1,12 @@
 # IEOR 4004 | Milestone 5: Microhub siting in the LES and East Village
 
-**This project is reproducible from the three CSV files and one Gurobi notebook supplied by the project author.** No downloads, API keys, private credentials, or hard-coded user paths are necessary for the default analyses.
+**This project is reproducible from the three CSV files and one Gurobi notebook.** No downloads, API keys, private credentials, or hard-coded user paths are necessary for the default analyses.
 
 ## Quick start
 
 From the project directory:
 
 ```bash
-python -m pip install -r requirements.txt
 python prepare_data.py
 python run_analysis.py
 ```
@@ -18,15 +17,7 @@ Optional, course-preferred Gurobi cross-check (requires a functioning licensed `
 python solve_gurobi.py --p 2 --radius 1500 --truck 500
 ```
 
-The notebook `code/original_microhub_notebook.ipynb` is the user's original baseline Gurobi notebook; the portable scripts above supersede its relative `data/` naming and expand it to Milestone 5 analyses.
-
-The report's source is `report/Milestone5.tex`, compiled **from within `report/`**, since figure paths are relative. Example:
-
-```bash
-cd report
-pdflatex -interaction=nonstopmode -halt-on-error Milestone5.tex
-pdflatex -interaction=nonstopmode -halt-on-error Milestone5.tex
-```
+The notebook `code/microhub.ipynb` is original baseline Gurobi notebook.
 
 ## Input provenance and limitations
 
@@ -79,10 +70,6 @@ Candidate property use tiers shown in the source CSV are assigned *purely illust
 ### Monte Carlo assumptions
 
 For simulated run `b`, tract weight `w_i(b) = Population_i * exp(-sigma²/2 + sigma*Normal(0,1))`, `sigma=sqrt(log(1+CV²))`. Independent shocks across tracts, 500 draws per CV, fixed 19-site set and geometry, `numpy.random.default_rng(4004)`. At each draw all 12 service-feasible hub pairs are rescored exactly. **Regret** is the percentage excess *weighted separation* of holding the original baseline pair versus re-optimizing with that draw's weights. Site availability is held fixed throughout; no facility failure or closure is simulated. These draws are not actual parcel counts or empirical probabilities.
-
-## Course-staff link: must be supplied by the team
-
-The PDF intentionally displays `[INSERT ACCESSIBLE GITHUB OR DRIVE URL]` because no user-owned repository URL was supplied. **Before submitting**, upload this directory or ZIP to a shared repository/folder with course staff access and replace that placeholder in `report/Milestone5.tex`. Compile the PDF again, and test the shared link from a separate account. Do not use a hypothetical or inaccessible URL.
 
 ## Credibility boundaries
 
