@@ -1,13 +1,9 @@
-"""Milestone 5: exact p-median sensitivity, cost what-ifs, and Monte Carlo.
+"""Milestone 6: exact p-median sensitivity, cost what-ifs, and Monte Carlo.
 
 Reproducibility: all paths are relative to this script; run after prepare_data.py.
 The baseline optimization is implemented as exact, exhaustive enumeration of all
-site subsets of cardinality p (feasible here for p<=5). An optional independent
-SciPy/HiGHS mixed-integer solve verifies the baseline. An optional Gurobi
-verification is in solve_gurobi.py; it is not required for the default run.
-
-IMPORTANT: Cost scenarios and demand-uncertainty distributions below are
-ILLUSTRATIVE ASSUMPTIONS, not observed microhub rents or parcel demand.
+site subsets of cardinality p (feasible here for p<=5). An independent Gurobi mixed-integer solve verifies the baseline by default.
+Enumeration is used for the repeated pilot scenarios.
 """
 from __future__ import annotations
 import argparse
@@ -294,27 +290,28 @@ def monte_carlo(z,ss,pop,d,base):
     return sim,summ,freq
 
 
-def independent_scipy_check(z,ss,pop,d):
-    """Rebuild MILP algebra independently; do not reuse enumerated assignments."""
-    from scipy.optimize import milp,LinearConstraint,Bounds
-    from scipy.sparse import lil_matrix
+def independent_gurobi_check(z,ss,pop,d):
+    """Solve the pilot sparse binary model independently of enumeration."""
+    import gurobipy as gp
+    from gurobipy import GRB
     elig=eligible_sites(ss,d)
-    m=len(elig);arcs=[(i,j) for i in range(len(pop)) for j in range(m) if d[i,elig[j]]<=R0]
-    n=m+len(arcs)
-    c=np.r_[np.zeros(m),[pop[i]*d[i,elig[j]] for i,j in arcs]]
-    lb=np.zeros(24+len(arcs)+1);ub=np.zeros(len(lb));
-    A=lil_matrix((len(lb),n))
-    for i in range(24):lb[i]=ub[i]=1
-    for k,(i,j) in enumerate(arcs):
-        A[i,m+k]=1
-        A[24+k,m+k]=1;A[24+k,j]=-1
-        lb[24+k]=-np.inf;ub[24+k]=0
-    A[-1,:m]=1;lb[-1]=ub[-1]=P0
-    res=milp(c,integrality=np.ones(n),bounds=Bounds(np.zeros(n),np.ones(n)),
-             constraints=LinearConstraint(A.tocsr(),lb,ub),options={'mip_rel_gap':0.0})
-    if not res.success:raise RuntimeError(f'MILP failure: {res.message}')
-    return {'solver':'SciPy/HiGHS','status':str(res.message),'objective_person_m':float(res.fun),
-            'sites':[ss.iloc[elig[j]].SITE_ID for j in range(m) if res.x[j]>.5]}
+    arcs=[(i,j) for i in range(len(pop)) for j in range(len(elig)) if d[i,elig[j]]<=R0]
+    with gp.Model('pilot_p_median') as model:
+        model.Params.OutputFlag=0
+        model.Params.Threads=1
+        model.Params.MIPGap=0
+        y=model.addVars(range(len(elig)),vtype=GRB.BINARY)
+        x=model.addVars(arcs,vtype=GRB.BINARY)
+        model.setObjective(gp.quicksum(float(pop[i]*d[i,elig[j]])*x[i,j] for i,j in arcs),GRB.MINIMIZE)
+        model.addConstrs((x.sum(i,'*')==1 for i in range(len(pop))))
+        model.addConstrs((x[i,j]<=y[j] for i,j in arcs))
+        model.addConstr(y.sum()==P0)
+        model.optimize()
+        if model.Status!=GRB.OPTIMAL:
+            raise RuntimeError(f'Gurobi status {model.Status}; expected OPTIMAL')
+        return {'solver':'Gurobi','version':'.'.join(map(str,gp.gurobi.version())),'status':'OPTIMAL',
+                'objective_person_m':float(model.ObjVal),'sites':[ss.iloc[elig[j]].SITE_ID for j in range(len(elig)) if y[j].X>.5],
+                'mip_gap':float(model.MIPGap),'variables':model.NumVars,'constraints':model.NumConstrs}
 
 
 def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cfront,c_budget,mc,mc_summary,mc_freq):
@@ -341,10 +338,10 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
         x=(h.LONGITUDE+73.99)*factor;y=h.LATITUDE-40.72
         ax.scatter([x],[y],marker='*',s=370,color=colors[h.SITE_ID],edgecolors=NAVY,linewidth=1.0,zorder=6)
         ax.annotate(f'{h.SITE_ID}\n{h.ADDRESS.title()}',xy=(x,y),xytext=(5,8),textcoords='offset points',
-                    fontsize=9,color=NAVY,weight='bold')
+                    fontsize=9,color=NAVY,weight='normal')
     ax.set_xlabel('Longitude (adjusted for map aspect)')
     ax.set_ylabel('Latitude (relative scale)')
-    ax.set_title('Recommended locations and tract assignments',loc='left',weight='bold',color=NAVY,pad=12)
+    ax.set_title('Recommended locations and tract assignments',loc='left',weight='normal',color=NAVY,pad=12)
     ax.legend(loc='upper left',frameon=False,fontsize=8.5)
     ax.text(.99,.02,'Geographic point diagram; not a road-network map',transform=ax.transAxes,
             ha='right',va='bottom',fontsize=8,color=GREY)
@@ -355,9 +352,9 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
     v=hubs[hubs.Feasible==1]
     ax.plot(v.Hubs_p,v.Mean_Distance_m,marker='o',lw=2.2,color=BLUE)
     ax.scatter([2],[float(hubs.loc[hubs.Hubs_p==2,'Mean_Distance_m'].iloc[0])],s=115,color=ORANGE,zorder=5)
-    for _,r in v.iterrows():ax.annotate(f'{r.Mean_Distance_m:,.0f} m',(r.Hubs_p,r.Mean_Distance_m),xytext=(0,9),textcoords='offset points',ha='center',fontsize=9)
+    for _,r in v.iterrows():ax.annotate(f'{r.Mean_Distance_m:,.0f}m',(r.Hubs_p,r.Mean_Distance_m),xytext=(0,9),textcoords='offset points',ha='center',fontsize=9)
     ax.set_xticks([1,2,3,4,5]);ax.set_xlabel('Number of microhubs (p)');ax.set_ylabel('Population-weighted mean distance (m)')
-    ax.set_title('More hubs reduce distance, but additional gains shrink',loc='left',weight='bold',color=NAVY)
+    ax.set_title('More hubs reduce distance, but additional gains shrink',loc='left',weight='normal',color=NAVY)
     ax.set_ylim(0,820);fig.tight_layout();fig.savefig(FIG/'02_hub_count.png');plt.close(fig)
 
     # 3 Radius sensitivity: show infeasible and feasible explicitly
@@ -365,12 +362,12 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
     rr=radii.copy()
     axs[0].bar(rr.Radius_m/1000,rr.Feasible_Pairs,width=.13,color=[TEAL if r>0 else RED for r in rr.Feasible_Pairs])
     axs[0].set_xlabel('Maximum service radius (km)');axs[0].set_ylabel('Feasible two-hub pairs')
-    axs[0].set_title('Feasible site combinations',loc='left',fontsize=10,weight='bold')
+    axs[0].set_title('Feasible site combinations',loc='left',fontsize=10,weight='normal')
     ok=rr[rr.Feasible_Pairs>0]
     axs[1].plot(ok.Radius_m/1000,ok.Mean_Distance_m,color=BLUE,lw=2,marker='o')
     axs[1].set_xlabel('Maximum service radius (km)');axs[1].set_ylabel('Optimal mean distance (m)')
-    axs[1].set_title('Delivery-distance outcome',loc='left',fontsize=10,weight='bold')
-    fig.suptitle('A tighter service limit can eliminate all feasible two-hub plans',x=.02,y=1.03,ha='left',fontweight='bold',color=NAVY)
+    axs[1].set_title('Delivery-distance outcome',loc='left',fontsize=10,weight='normal')
+    fig.suptitle('A tighter service limit can eliminate all feasible two-hub plans',x=.02,y=1.03,ha='left',fontweight='normal',color=NAVY)
     fig.tight_layout();fig.savefig(FIG/'03_radius_sensitivity.png');plt.close(fig)
 
     # 4 Cost outcomes: honest hypothetical assumptions
@@ -383,10 +380,10 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
         br=g[g.Site_Pair=='H021+H029'].iloc[0]
         ax.scatter([br.Opening_Cost_USD_hypothetical/1000],[br.Weighted_Mean_Distance_m],marker='*',c=ORANGE,s=230,zorder=5,label='Distance-optimal pair')
         ax.set_xlabel('Illustrative combined opening cost ($000s)')
-        ax.set_title(names[scene],loc='left',fontweight='bold',fontsize=10)
+        ax.set_title(names[scene],loc='left',fontweight='normal',fontsize=10)
         ax.legend(frameon=False,fontsize=7.5,loc='upper right')
     axs[0].set_ylabel('Population-weighted mean distance (m)')
-    fig.suptitle('Cost comparisons depend on unverified retrofit assumptions',x=.02,y=1.04,ha='left',weight='bold',color=NAVY)
+    fig.suptitle('Cost comparisons depend on unverified retrofit assumptions',x=.02,y=1.04,ha='left',weight='normal',color=NAVY)
     fig.tight_layout();fig.savefig(FIG/'04_cost_frontiers.png');plt.close(fig)
 
     # 5 MC robustness; pair selection and regret hist
@@ -403,7 +400,7 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
     axs[1].set_xlabel('Regret from keeping baseline sites (%)')
     axs[1].set_ylabel('Simulation count')
     axs[1].legend(frameon=False,fontsize=8)
-    fig.suptitle('Demand variation: how stable is the two-hub recommendation?',x=.02,y=1.04,ha='left',weight='bold',color=NAVY)
+    fig.suptitle('Demand variation: how stable is the two-hub recommendation?',x=.02,y=1.04,ha='left',weight='normal',color=NAVY)
     fig.tight_layout();fig.savefig(FIG/'05_monte_carlo.png');plt.close(fig)
 
     # 6: entirely auditable screening flow from supplied processed snapshots.
@@ -411,8 +408,8 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
     fig,ax=plt.subplots(figsize=(8.5,4.7));ax.axis('off')
     verified_steps=[
         ('202','Previously screened unique site IDs / BBLs', 'Tier A: 74   |   Tier B: 54   |   Tier C: 74'),
-        ('192','Sites within 500 m of NYC truck routes', 'Threshold is an assumed proxy for truck accessibility'),
-        ('19','Sites within 1,500 m of at least one study tract', 'Pilot covers 10 LES + 14 East Village populated tracts'),
+        ('192','Sites within 500m of NYC truck routes', 'Threshold is an assumed proxy for truck accessibility'),
+        ('19','Sites within 1,500m of at least one study tract', 'Pilot covers 10 LES + 14 East Village populated tracts'),
         ('204','Admissible site-to-tract assignment arcs', '24 tracts x 19 sites = 456 total distance entries'),
     ]
     for i,(count,title,detail) in enumerate(verified_steps):
@@ -420,15 +417,15 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
         ax.add_patch(plt.Rectangle((.025,y-.06),.19,.115,transform=ax.transAxes,
                      fc=BLUE if i==3 else '#E8EFF4',ec='none'))
         ax.text(.12,y,count,transform=ax.transAxes,ha='center',va='center',
-                fontsize=20,fontweight='bold',color='white' if i==3 else NAVY)
+                fontsize=20,fontweight='normal',color='white' if i==3 else NAVY)
         ax.text(.24,y+.023,title,transform=ax.transAxes,ha='left',va='center',fontsize=10,
-                fontweight='bold',color=NAVY)
+                fontweight='normal',color=NAVY)
         ax.text(.24,y-.029,detail,transform=ax.transAxes,ha='left',va='center',fontsize=8.6,color=GREY)
         if i<3:
             ax.annotate('',xy=(.12,y-.165),xytext=(.12,y-.074),xycoords=ax.transAxes,
                         arrowprops=dict(arrowstyle='->',color=ORANGE,lw=1.4))
     ax.text(.025,.98,'Verified screening from the three supplied CSV snapshots',
-            transform=ax.transAxes,fontsize=12,fontweight='bold',va='top',color=NAVY)
+            transform=ax.transAxes,fontsize=12,fontweight='normal',va='top',color=NAVY)
     ax.text(.025,.025,'Earlier raw-COLP property-use filtering cannot be independently reconstructed from the uploaded files.',
             transform=ax.transAxes,fontsize=8.4,va='bottom',color=GREY)
     fig.tight_layout();fig.savefig(FIG/'06_candidate_funnel.png');plt.close(fig)
@@ -436,7 +433,7 @@ def make_figures(z,ss,pop,d,baseline,assignments,hubdf,hubs,radii,trucks,cost,cf
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--skip-scipy-check',action='store_true',help='Skip independent HiGHS MILP verification')
+    parser.add_argument('--skip-gurobi-check',action='store_true',help='Only run enumeration if a Gurobi license is unavailable')
     args=parser.parse_args()
     z,ss,pop,d=load()
     elig,base,assignments,selected=baseline_run(z,ss,pop,d)
@@ -446,11 +443,11 @@ def main():
     shocks=neighborhood_stress(z,ss,pop,d)
     costs,frontier,budgets=cost_scenarios(ss,pop,d,base)
     simulations,mc_summary,mc_freq=monte_carlo(z,ss,pop,d,base)
-    scipy_check={'solver':'Not run'}
-    if not args.skip_scipy_check:
-        scipy_check=independent_scipy_check(z,ss,pop,d)
-        assert abs(scipy_check['objective_person_m']-base['objective'])<1e-4
-        assert set(scipy_check['sites'])=={'H021','H029'},scipy_check
+    gurobi_check={'solver':'Not run'}
+    if not args.skip_gurobi_check:
+        gurobi_check=independent_gurobi_check(z,ss,pop,d)
+        assert abs(gurobi_check['objective_person_m']-base['objective'])<1e-4
+        assert set(gurobi_check['sites'])=={'H021','H029'},gurobi_check
     make_figures(z,ss,pop,d,base,assignments,selected,hubs,radii,trucks,costs,frontier,budgets,simulations,mc_summary,mc_freq)
     summary={
         'baseline':{'tracts':len(z),'candidate_sites':len(elig),'total_population':int(pop.sum()),
@@ -459,7 +456,7 @@ def main():
                     'max_assigned_distance_m':float(np.max(base['min_dist'])),
                     'feasible_hub_pairs':base['feasible'],'all_hub_pairs':base['checked'],
                     'assignment_arcs':int((d[:,elig]<=R0).sum())},
-        'independent_milp_check':scipy_check,
+        'independent_milp_check':gurobi_check,
         'monte_carlo':{'simulations_per_cv':SIMULATIONS,'seed':RNG_SEED,'cv_levels':CV_LEVELS},
         'costs':{'status':'ILLUSTRATIVE HYPOTHETICAL COSTS, NOT MARKET ESTIMATES',
                  'dollars_by_site_screening_tier':HYPOTHETICAL_COST_USD},
@@ -469,7 +466,7 @@ def main():
     print('=== BASELINE ===',json.dumps(summary['baseline'],indent=2))
     for name,df in [('hubs',hubs),('radius',radii),('truck',trucks),('cost frontier',frontier),('cost budget',budgets),('MC summary',mc_summary),('shock',shocks)]:
         print('\n===',name,'===\n',df.to_string(index=False))
-    print('\nSciPy independent validation:',scipy_check)
+    print('\nGurobi independent validation:',gurobi_check)
     print('All computations finished successfully.')
 
 if __name__=='__main__':main()

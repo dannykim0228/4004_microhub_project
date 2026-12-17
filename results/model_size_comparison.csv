@@ -1,0 +1,3 @@
+area,tracts,population,candidates,dense_pairs,arcs,binary_variables,constraints,uncovered_tracts,uncovered_population,max_nearest_m
+LES/EV,24,120585,19,456,204,223,229,0,0,1026.24
+Manhattan,308,1694251,192,59136,3308,3500,3617,19,118351,2507.04

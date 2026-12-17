@@ -15,13 +15,17 @@
     "assignment_arcs": 204
   },
   "independent_milp_check": {
-    "solver": "SciPy/HiGHS",
-    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
-    "objective_person_m": 83559976.56,
+    "solver": "Gurobi",
+    "version": "14.0.0",
+    "status": "OPTIMAL",
+    "objective_person_m": 83559976.55999999,
     "sites": [
       "H021",
       "H029"
-    ]
+    ],
+    "mip_gap": 0.0,
+    "variables": 223,
+    "constraints": 229
   },
   "monte_carlo": {
     "simulations_per_cv": 500,
